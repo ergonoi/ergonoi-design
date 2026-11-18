@@ -66,7 +66,7 @@
   <p class="lead">The values and rules every ergonoi interface follows: colours, type, spacing, lines, controls and surfaces (Part I), and what every view, dialog and gesture does (Part II). Whoever changes the interface checks the change against this contract. A change the contract does not cover first changes the contract.</p>
   <h2><span class="no">1</span>Scope and status</h2>
   <ul class="rules">
-    <li>Applies to ergonoi Agenda (web client, all widths, both colour schemes). ergonoi Map and the documentation site follow once this draft is accepted (<a href="#open">15</a>).</li>
+    <li>Applies to ergonoi Agenda (web client, all widths, both colour schemes) and, in Part I, to ergonoi Map. The documentation site follows once this draft is accepted (<a href="#open">15</a>). This page lives in its own repository, <a href="https://github.com/ergonoi/ergonoi-design">ergonoi-design</a>; paths below name files of <a href="https://github.com/ergonoi/ergonoi-agenda">ergonoi-agenda</a> or <a href="https://github.com/ergonoi/ergonoi-map">ergonoi-map</a>.</li>
     <li>Status: draft 0.1. It records the state of version 0.9.34 and proposes the target. Values marked <span class="badge">open</span> wait for a decision.</li>
     <li>Source of truth: <code>tokens.css</code> for values, <code>components.css</code> for how they combine, this page for the rules. The apps take their values from <code>tokens.css</code> and define none of their own (<a href="#enforce">13</a>).</li>
   </ul>
@@ -450,8 +450,8 @@
 <section id="enforce">
   <h2><span class="no">13</span>Enforcement</h2>
   <ul class="rules">
-    <li><code>design/tokens.css</code> is the only place for values. <code>clients/web/build.py</code> inlines it into the app, and the app's own <code>:root</code> block goes. Map and the documentation site take the same file.</li>
-    <li>The e2e test <code>clients/web/e2e/33-contract.test.mjs</code> (0.9.51) checks the computed styles of the running app on a phone (390 px) and on a desktop (1440 px): list, detail, month, panel, panel while editing a view, the four tabs of the settings, the add sheet, the reschedule sheet and the journal dialog:</li>
+    <li><code>tokens.css</code> of this repository is the only place for values. The aim: the builds of the apps (ergonoi-agenda <code>clients/web/build.py</code>, ergonoi-map <code>build.py</code>) inline it, and their own <code>:root</code> blocks go; until then the apps repeat its values and the tests below check the result.</li>
+    <li>The e2e test of ergonoi-agenda <code>clients/web/e2e/33-contract.test.mjs</code> (0.9.51) checks the computed styles of the running app on a phone (390 px) and on a desktop (1440 px): list, detail, month, panel, panel while editing a view, the four tabs of the settings, the add sheet, the reschedule sheet and the journal dialog:</li>
   </ul>
   <table>
     <thead><tr><th>Check</th><th>Rule</th></tr></thead>
@@ -468,6 +468,7 @@
     </tbody>
   </table>
   <p>Deviations that existed when the test was written stand in <code>contract-baseline.json</code> (713 on 29 November 2026, most of them type sizes outside the scale and contrast). The test fails on every new one and names those that are gone; <code>UPDATE_CONTRACT=1 node run.mjs 33-contract</code> shortens the list after a fix. A change to the interface is checked against this contract before it is built, and the test runs before it is shown.</p>
+  <p>ergonoi-map <code>test/22-contract.test.mjs</code> (Map 0.9.10) applies the same checks to the map on a desktop and a phone: empty map, map, selected node, list, text, side panel, title menu, settings and the dialogs. It has no baseline and fails on any deviation. The map marks selected nodes in Blue, which section 3 reserves for the filled clipboard; that use is open (<a href="#open">15</a>).</p>
 </section>
 
 <section id="state">
