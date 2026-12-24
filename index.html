@@ -289,7 +289,6 @@
     <div class="k-tabs" role="tablist">
       <button aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>List</button>
       <button aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Month</button>
-      <button aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h14M5 11h14M5 16h9"/></svg>Text</button>
     </div>
     <div class="k-tabs" style="margin-top:var(--s-4)">
       <button aria-pressed="true">Data</button><button aria-pressed="false">Account</button><button aria-pressed="false">Device</button><button aria-pressed="false">System</button>
@@ -486,17 +485,18 @@
   <h2><span class="no">14</span>Page and header</h2>
   <h3>Columns</h3>
   <ul class="rules">
-    <li>Phone (≤ 600 px): one column; <i>List</i>, <i>Month</i> and <i>Text</i> in a bar at the bottom; the panel and the settings open as pages or drawers from the menu.</li>
+    <li>Phone (≤ 600 px): one column; <i>List</i> and <i>Month</i> in a bar at the bottom; the panel and the settings open as pages or drawers from the menu.</li>
     <li>From 1240 px the side panel stands as a column of 280 px left of the list. The button at the left edge of the header (side-panel symbol, 7) hides it and shows it again; the list then takes its room. The choice holds for this device (<code>agenda.panelhide</code>). Narrower screens open the panel as a drawer with the filter symbol or the menu.</li>
     <li>From 1440 px a detail column stands right of the list (<a href="#detail">18</a>). The content column is at most 1200 px wide; the areas beside it are the ground of the side columns.</li>
     <li>The page scrolls; <code>main</code> clips sideways overflow, so that a swiped row does not move the page. The bottom keeps room for system bars.</li>
   </ul>
   <h3>Header</h3>
   <ul class="rules">
-    <li>Sticky, in the header colour of the person (<a href="#settings">26</a>). Wide screens: one row with title, the view tabs <i>List</i> / <i>Month</i> / <i>Text</i>, the symbols Memos (bookmark), Search, Sync, Settings, on desktops Lock, and the status block. With the detail column the status block stands over it, its dot flush with the column's text; tabs and symbols close the middle column.</li>
-    <li>Phone: menu, title, Memos, Search and the sync dot in one row. Up to 430 px tabs and symbols move closer together.</li>
+    <li>Sticky, in the header colour of the person (<a href="#settings">26</a>). Wide screens: one row with title, the status block beside it, the view tabs <i>List</i> / <i>Month</i>, the symbols Memos (bookmark), Search, Text, Sync, Settings, on desktops Lock. From 1240 px the row spans the whole window above all columns: title and status on the left, tabs and symbols on the right.</li>
+    <li>The view tabs are the kinds of journal with views of their own: <i>List</i> and <i>Month</i> for the agenda; <i>Map</i> and <i>Chat</i> join them once those views exist. <b>Text</b> is no tab: its symbol, left of Sync, opens the text of the journals of the open tab and, once more, leads back to that tab.</li>
+    <li>Phone: two rows. Above, menu, the whole name (never shortened) and the sync dot; below, the magnifier on the left, Memos and Text on the right. Up to 430 px tabs and symbols move closer together.</li>
     <li><b>Title.</b> The active view under the small name <i>ergonoi Agenda</i>; without a view the name alone. A caret follows; a tap opens <i>Switch view</i> (<a href="#views">21</a>). The name is also the way back to the list: it closes open dialogs and menus, switches to <i>List</i> and scrolls to the top (not during a manual edit).</li>
-    <li>View tabs carry the symbols of the phone's bottom bar; the chosen one is marked as a tab (<a href="#controls">8</a>). While the memos are shown, none is chosen; the open search and the open settings mark their symbol in the same way.</li>
+    <li>View tabs carry the symbols of the phone's bottom bar; the chosen one is marked as a tab (<a href="#controls">8</a>). While the memos or the text are shown, none is chosen; the open search, the open text and the open settings mark their symbol in the same way.</li>
   </ul>
   <h3>Status</h3>
   <ul class="rules">
@@ -652,7 +652,7 @@
 <section id="search">
   <h2><span class="no">22</span>Search</h2>
   <ul class="rules">
-    <li>The magnifier (or <kbd>/</kbd> outside text fields) turns the header into the search: back arrow, field (<i>Search in &lt;view&gt;</i>), clear button. The magnifier again, the arrow or Escape close it and clear the query. On phones the other header symbols and the add field hide meanwhile.</li>
+    <li>The magnifier (or <kbd>/</kbd> outside text fields) turns the header into the search: back arrow, field (<i>Search in &lt;view&gt;</i>), clear button. The magnifier again, the arrow or Escape close it and clear the query. On phones the field opens in the second row beside the magnifier, which closes it again (no back arrow); title, sync dot, Memos and Text stay, the add field hides meanwhile.</li>
     <li>Matched in the client against text, note and tags of all journals, ignoring case and accents; several words must all occur. Definitions and comments are not found.</li>
     <li>While a query is set the list shows every match, groups without limits, passed fixed entries in <i>Past</i>, entries after 30 days. A line reads <i>Search: query · n entries</i>, with <i>m more hidden by the filter</i> and <i>Show them</i> (searches without the filter until the search is closed; the filter stays as it was), and at its end <i>include done</i>: closed entries still in the journal appear in <i>Done</i>, greyed but usable; removing <code>#done</code> reopens them.</li>
   </ul>
