@@ -485,15 +485,15 @@
   <h2><span class="no">14</span>Page and header</h2>
   <h3>Columns</h3>
   <ul class="rules">
-    <li>Phone (≤ 600 px): one column; <i>List</i> and <i>Month</i> in a bar at the bottom; the panel and the settings open as pages or drawers from the menu.</li>
+    <li>Phone (≤ 600 px): one column; <i>List</i>, <i>Month</i> and <i>Chat</i> in a bar at the bottom; the panel and the settings open as pages or drawers from the menu.</li>
     <li>From 1240 px the side panel stands as a column of 280 px left of the list. The button at the left edge of the header (side-panel symbol, 7) hides it and shows it again; the list then takes its room. The choice holds for this device (<code>agenda.panelhide</code>). Narrower screens open the panel as a drawer with the filter symbol or the menu.</li>
     <li>From 1440 px a detail column stands right of the list (<a href="#detail">18</a>). The content column is at most 1200 px wide; the areas beside it are the ground of the side columns.</li>
     <li>The page scrolls; <code>main</code> clips sideways overflow, so that a swiped row does not move the page. The bottom keeps room for system bars.</li>
   </ul>
   <h3>Header</h3>
   <ul class="rules">
-    <li>Sticky, in the header colour of the person (<a href="#settings">26</a>). Wide screens: one row with title, the status block beside it, the view tabs <i>List</i> / <i>Month</i>, the symbols Memos (bookmark), Search, Text, Sync, Settings, on desktops Lock. From 1240 px the row spans the whole window above all columns: title and status on the left, tabs and symbols on the right.</li>
-    <li>The view tabs are the kinds of journal with views of their own: <i>List</i> and <i>Month</i> for the agenda; <i>Map</i> and <i>Chat</i> join them once those views exist. <b>Text</b> is no tab: its symbol, left of Sync, opens the text of the journals of the open tab and, once more, leads back to that tab.</li>
+    <li>Sticky, in the header colour of the person (<a href="#settings">26</a>). Wide screens: one row with title, the status block beside it, the view tabs <i>List</i> / <i>Month</i> / <i>Chat</i>, the symbols Memos (bookmark), Search, Text, Sync, Settings, on desktops Lock. From 1240 px the row spans the whole window above all columns: title and status on the left, tabs and symbols on the right.</li>
+    <li>The view tabs are the kinds of journal with views of their own: <i>List</i> and <i>Month</i> for the agenda; <i>Chat</i> for chats (33); <i>Map</i> joins them once its view exists. <b>Text</b> is no tab: its symbol, left of Sync, opens the text of the journals of the open tab and, once more, leads back to that tab.</li>
     <li>Phone: two rows. Above, menu, the whole name (never shortened) and the sync dot; below, the magnifier on the left, Memos and Text on the right. Up to 430 px tabs and symbols move closer together.</li>
     <li><b>Title.</b> The active view under the small name <i>ergonoi Agenda</i>; without a view the name alone. A caret follows; a tap opens <i>Switch view</i> (<a href="#views">21</a>). The name is also the way back to the list: it closes open dialogs and menus, switches to <i>List</i> and scrolls to the top (not during a manual edit).</li>
     <li>View tabs carry the symbols of the phone's bottom bar; the chosen one is marked as a tab (<a href="#controls">8</a>). While the memos are shown, none is chosen and the bookmark carries the line. While the text is shown, its tab stays chosen. The open search, the open text and the open settings mark their symbol in the same way, in the colour of the other symbols, on phones too.</li>
@@ -761,6 +761,19 @@
     <li>App icon: white over a band of the ergonoi gradient filling the lower 37.5 % (Robin, #14AFAF into #2EC4C4, from the left, pink, #E784C6 into #F0AAD8, from the lower right, on #F3D9EA; stronger than on ergonoi.com, so that it holds on a desktop), with a T in Mona Sans Mono 700 standing across the edge; square, full bleed. Rendered for both themes; the build of the app uses the default theme's set. The theme colour of the page is the header colour.</li>
     <li>Link preview: Open Graph title, description and a 1200 × 630 image with the icon and the name; the service writes scheme and host of the request into the page, so no domain needs to be configured.</li>
     <li><b>Compact layout</b> (per device): smaller spacing and the time left of the entry; it changes measures, never behaviour. On a phone it is on until switched off.</li>
+  </ul>
+</section>
+
+<section id="chat">
+  <h2><span class="no">33</span>Chat</h2>
+  <ul class="rules">
+    <li>A chat is a journal of kind <i>chat</i>, standing alone: own words, members and codes. The tab <i>Chat</i> (speech bubble) opens the chat open last; without a chat it offers to create one (name of the chat, and one's own name in it when this browser knows none).</li>
+    <li>Head of the chat: its name with a caret, which opens the choice of chats (as <i>Switch view</i>, 21): the chats, the open one marked, <i>n new</i> in Muted at the others, <i>+ New chat</i> with an inline field. On the right the number of members, which opens the journal dialog (codes, members).</li>
+    <li>Messages as rows, without bubbles: sender in Ink 2 at Small size, time in Muted, the text in Body; line breaks kept. Day groups as the group heads of the list (<i>Today</i>, <i>Yesterday</i>, the date); before the first message of others not yet seen here the group head <i>New</i>. State markers below the text as in the list: <i>not synced</i>, <i>arrived late</i>. A deleted message keeps its place as <i>deleted</i> (or <i>deleted by the owner</i>), one removed for good as <i>removed</i>, in Muted italics.</li>
+    <li>Input at the bottom: a field of several lines and the primary button <i>Send</i>; Enter sends, Shift+Enter breaks the line. A guest reads only: <i>You can only read this chat.</i></li>
+    <li>Own messages, and for the owner every message, open a menu on tap: <i>Delete</i>, and <i>Delete immediately</i> (Danger) with a second step that says it cannot be undone.</li>
+    <li>New messages in a chat not open: an orange dot (<code>#F76707</code>, the memo orange) at the upper right of the speech bubble, in the header tab and in the bottom bar. No counts at the tab. Nothing about reading is written into the journal.</li>
+    <li>Invitations when inviting a known person (later): <i>Can write</i> (default), <i>Can write, invite and remove people</i>, <i>Can only read</i>.</li>
   </ul>
 </section>
 
